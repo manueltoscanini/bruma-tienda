@@ -173,6 +173,7 @@ export function createApp({ dataDir = join(root, '.data'), secure = false } = {}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const app = createApp({ secure: process.env.SECURE_COOKIE === '1' });
   const port = Number(process.env.PORT || 8110);
-  app.server.listen(port, '127.0.0.1', () => console.log(`BRUMA: http://localhost:${port}\nTienda: / | Administrador: /admin | Dueño: /dueno\nAccesos privados: ${join(root, '.data', 'accesos.txt')}`));
+  const host = process.env.HOST || '127.0.0.1';
+  app.server.listen(port, host, () => console.log(`BRUMA: http://${host}:${port}\nTienda: / | Administrador: /admin | Dueño: /dueno\nAccesos privados: ${join(root, '.data', 'accesos.txt')}`));
   app.server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `El puerto ${port} ya está en uso.` : error); app.store.close(); process.exitCode = 1; });
 }

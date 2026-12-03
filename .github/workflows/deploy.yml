@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,23 +22,14 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GHCR_TOKEN }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push image
         run: |
           IMAGE_TAG="ghcr.io/${{ github.repository_owner }}/bruma-tienda:${{ github.sha }}"
-          cat << 'EOF' > Dockerfile
-          FROM node:20-alpine
-          WORKDIR /app
-          COPY package*.json ./
-          RUN npm install --omit=dev
-          COPY . .
-          ENV PORT=3000
-          EXPOSE 3000
-          CMD ["node", "server.mjs"]
-          EOF
-          docker build -t "$IMAGE_TAG" .
+          docker build -t "$IMAGE_TAG" -t "ghcr.io/${{ github.repository_owner }}/bruma-tienda:latest" .
           docker push "$IMAGE_TAG"
+          docker push "ghcr.io/${{ github.repository_owner }}/bruma-tienda:latest"
 
       - name: Deploy to Azure Container Apps
         uses: azure/login@v2
@@ -50,4 +42,5 @@ jobs:
           az containerapp update \
             --name bruma-tienda-makel \
             --resource-group webs-manu-rg \
-            --image "$IMAGE_TAG"
+            --image "$IMAGE_TAG" \
+            --set-env-vars HOST=0.0.0.0 PORT=3000 SECURE_COOKIE=1
