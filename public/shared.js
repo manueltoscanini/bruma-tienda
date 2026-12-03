@@ -3,7 +3,7 @@ import { getLang, trError } from './i18n.js';
 export const $ = (s, root = document) => root.querySelector(s);
 export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const money = value => new Intl.NumberFormat(getLang() === 'es' ? 'es-UY' : 'en-US', { style: 'currency', currency: 'UYU', maximumFractionDigits: value % 100 ? 2 : 0 }).format(value / 100);
+export const money = value => new Intl.NumberFormat(getLang() === 'es' ? 'es-UY' : 'en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: value % 100 ? 2 : 0 }).format(value / 100);
 export const date = value => new Date(value).toLocaleDateString(getLang() === 'es' ? 'es-UY' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Montevideo' });
 export const statuses = { pending: 'Recibido', preparing: 'En preparación', ready: 'Listo para entregar', completed: 'Entregado', cancelled: 'Cancelado' };
 const paths = {

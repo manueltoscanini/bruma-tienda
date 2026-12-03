@@ -18,16 +18,16 @@ export function email(value) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result)) fail('Ingresá un correo válido.');
   return result;
 }
-const defaults = { name: 'BRUMA', shipping: 24000, freeShipping: 500000, pickup: 'Retiro a coordinar con la tienda', bank: '', contact: '' };
+const defaults = { name: 'BRUMA', shipping: 1200, freeShipping: 15000, pickup: 'Retiro a coordinar con la tienda', bank: '', contact: '' };
 const seeds = [
-  ['Sillón Nube', 'Muebles', 1290000, 6, 'Roble claro y un tapizado de textura suave. Un lugar para leer, conversar o simplemente bajar un cambio.', '/assets/sillon.jpg', 'Roble y bouclé · 72 × 78 × 76 cm', 1],
-  ['Lámparas Akari, trío', 'Iluminación', 689000, 9, 'Tres formas de papel que convierten la luz en una presencia cálida. Se venden juntas, con cable y portalámparas.', '/assets/lamparas.jpg', 'Papel y madera · LED E27, no incluida', 1],
-  ['Jarrón Tierra', 'Cerámica', 189000, 12, 'Una pieza de arcilla con huellas del torno y esmalte miel. Para unas ramas, flores o para dejar tal cual.', '/assets/ceramica.jpg', 'Cerámica esmaltada · 24 cm de alto', 1],
-  ['Incensario Ritual', 'Objetos', 149000, 15, 'Cerámica negra con una pequeña cascada para el humo. Un objeto para acompañar el final del día.', '/assets/ritual.jpg', 'Cerámica mate · Para conos backflow', 1],
-  ['Decantador Rocío', 'Objetos', 279000, 8, 'Vidrio de líneas amplias para servir con tiempo. Una pieza transparente que deja hablar a la mesa.', '/assets/vidrio.jpg', 'Vidrio · 1,2 litros', 0],
-  ['Objeto Origen', 'Cerámica', 239000, 5, 'Una forma ovalada, una superficie mate y un interior dorado. Cerámica decorativa para sumar un detalle distinto.', '/assets/origen.jpg', 'Cerámica decorativa · 20 cm', 0],
-  ['Juego de cama Aire', 'Textiles', 459000, 10, 'Algodón blanco, liviano y fresco. Incluye sábana de arriba, sábana ajustable y dos fundas.', '/assets/textiles.jpg', 'Algodón · Queen 160 × 200 cm', 0],
-  ['Escultura Equilibrio', 'Objetos', 329000, 4, 'Esferas oscuras y una estructura de latón. Un péndulo de escritorio para mirar las cosas con otra pausa.', '/assets/equilibrio.jpg', 'Latón y piedra · 25 × 18 cm', 0]
+  ['Sillón Nube', 'Muebles', 32900, 6, 'Roble claro y un tapizado de textura suave. Un lugar para leer, conversar o simplemente bajar un cambio.', '/assets/sillon.jpg', 'Roble y bouclé · 72 × 78 × 76 cm', 1],
+  ['Lámparas Akari, trío', 'Iluminación', 17900, 9, 'Tres formas de papel que convierten la luz en una presencia cálida. Se venden juntas, con cable y portalámparas.', '/assets/lamparas.jpg', 'Papel y madera · LED E27, no incluida', 1],
+  ['Jarrón Tierra', 'Cerámica', 4800, 12, 'Una pieza de arcilla con huellas del torno y esmalte miel. Para unas ramas, flores o para dejar tal cual.', '/assets/ceramica.jpg', 'Cerámica esmaltada · 24 cm de alto', 1],
+  ['Incensario Ritual', 'Objetos', 3800, 15, 'Cerámica negra con una pequeña cascada para el humo. Un objeto para acompañar el final del día.', '/assets/ritual.jpg', 'Cerámica mate · Para conos backflow', 1],
+  ['Decantador Rocío', 'Objetos', 6900, 8, 'Vidrio de líneas amplias para servir con tiempo. Una pieza transparente que deja hablar a la mesa.', '/assets/vidrio.jpg', 'Vidrio · 1,2 litros', 0],
+  ['Objeto Origen', 'Cerámica', 5800, 5, 'Una forma ovalada, una superficie mate y un interior dorado. Cerámica decorativa para sumar un detalle distinto.', '/assets/origen.jpg', 'Cerámica decorativa · 20 cm', 0],
+  ['Juego de cama Aire', 'Textiles', 11900, 10, 'Algodón blanco, liviano y fresco. Incluye sábana de arriba, sábana ajustable y dos fundas.', '/assets/textiles.jpg', 'Algodón · Queen 160 × 200 cm', 0],
+  ['Escultura Equilibrio', 'Objetos', 8400, 4, 'Esferas oscuras y una estructura de latón. Un péndulo de escritorio para mirar las cosas con otra pausa.', '/assets/equilibrio.jpg', 'Latón y piedra · 25 × 18 cm', 0]
 ];
 
 export function openStore(dir) {

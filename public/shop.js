@@ -64,7 +64,7 @@ function showProduct(id, open = true) {
   const p = trProduct(raw);
   if (open) productQuantity = 1;
   selectedProduct = id;
-  $('#product-detail').innerHTML = `<div class="detail-photo"><img src="${esc(p.image)}" alt="${esc(p.name)}"></div><div class="detail-copy"><p class="section-kicker">${esc(p.categoryLabel)}</p><h2 id="product-title">${esc(p.name)}</h2><p class="detail-price">${money(p.price)} <small>UYU</small></p><p>${esc(p.description)}</p><p class="material-note">${esc(p.details)}</p><p class="stock-note">${p.stock ? esc(t('availablePieces', p.stock)) : esc(t('soldOutForNow'))}</p><div id="detail-quantity">${quantityControl(p.id, productQuantity, p.stock, 'product')}</div><button class="button dark full" id="detail-add" ${!p.stock ? 'disabled' : ''}>${icon('bag')} ${esc(t('addToMyBag'))}</button><p class="small muted">${esc(t('detailShippingNote'))}</p></div>`;
+  $('#product-detail').innerHTML = `<div class="detail-photo"><img src="${esc(p.image)}" alt="${esc(p.name)}"></div><div class="detail-copy"><p class="section-kicker">${esc(p.categoryLabel)}</p><h2 id="product-title">${esc(p.name)}</h2><p class="detail-price">${money(p.price)} <small>USD</small></p><p>${esc(p.description)}</p><p class="material-note">${esc(p.details)}</p><p class="stock-note">${p.stock ? esc(t('availablePieces', p.stock)) : esc(t('soldOutForNow'))}</p><div id="detail-quantity">${quantityControl(p.id, productQuantity, p.stock, 'product')}</div><button class="button dark full" id="detail-add" ${!p.stock ? 'disabled' : ''}>${icon('bag')} ${esc(t('addToMyBag'))}</button><p class="small muted">${esc(t('detailShippingNote'))}</p></div>`;
   if (open) openDialog(dialogs.product);
 }
 
