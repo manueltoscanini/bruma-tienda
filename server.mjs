@@ -32,8 +32,11 @@ export function createApp({ dataDir = join(root, '.data'), secure = false } = {}
   const server = http.createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'same-origin');
-    res.setHeader('X-Frame-Options', 'DENY');
-    res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' https: data:; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+    const rawPath = (req.url || '/').split('?')[0];
+    const isPrivate = rawPath.startsWith('/admin') || rawPath.startsWith('/owner') || rawPath.startsWith('/dueno') || rawPath.startsWith('/api/');
+    if (isPrivate) res.setHeader('X-Frame-Options', 'DENY');
+    const frameAncestors = isPrivate ? "'none'" : "'self' https://makel.dev https://www.makel.dev";
+    res.setHeader('Content-Security-Policy', `default-src 'self'; img-src 'self' https: data:; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors ${frameAncestors}`);
     const json = (data, status = 200) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(data)); };
     try {
       const url = new URL(req.url, `http://${req.headers.host}`);
