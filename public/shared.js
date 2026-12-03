@@ -1,8 +1,10 @@
+import { getLang, trError } from './i18n.js';
+
 export const $ = (s, root = document) => root.querySelector(s);
 export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const money = value => new Intl.NumberFormat('es-UY', { style: 'currency', currency: 'UYU', maximumFractionDigits: value % 100 ? 2 : 0 }).format(value / 100);
-export const date = value => new Date(value).toLocaleDateString('es-UY', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Montevideo' });
+export const money = value => new Intl.NumberFormat(getLang() === 'es' ? 'es-UY' : 'en-US', { style: 'currency', currency: 'UYU', maximumFractionDigits: value % 100 ? 2 : 0 }).format(value / 100);
+export const date = value => new Date(value).toLocaleDateString(getLang() === 'es' ? 'es-UY' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Montevideo' });
 export const statuses = { pending: 'Recibido', preparing: 'En preparación', ready: 'Listo para entregar', completed: 'Entregado', cancelled: 'Cancelado' };
 const paths = {
   bag: '<path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
@@ -32,9 +34,9 @@ export function icons() { $$('[data-icon]').forEach(el => { el.innerHTML = icon(
 export async function api(path, method = 'GET', body) {
   let response;
   try { response = await fetch(path, { method, headers: body !== undefined ? { 'Content-Type': 'application/json' } : {}, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) }); }
-  catch { throw new Error('No hay conexión con la tienda. Intentá de nuevo.'); }
+  catch { throw new Error(trError('No hay conexión con la tienda. Intentá de nuevo.')); }
   const data = await response.json();
-  if (!response.ok) { const error = new Error(data.error || 'No pudimos completar la operación.'); error.status = response.status; throw error; }
+  if (!response.ok) { const error = new Error(trError(data.error || 'No pudimos completar la operación.')); error.status = response.status; throw error; }
   return data;
 }
 let toastTimer;

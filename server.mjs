@@ -151,9 +151,9 @@ export function createApp({ dataDir = join(root, '.data'), secure = false } = {}
       }
       if (!['GET', 'HEAD'].includes(method)) fail('Método no permitido.', 405);
       let file;
-      if (['/', '/index.html', '/pedido'].includes(path)) file = join(root, 'public', 'index.html');
-      else if (['/admin', '/dueno', '/admin/', '/dueno/'].includes(path)) file = join(root, 'public', 'admin.html');
-      else if (/^\/(style\.css|shop\.js|admin\.js|shared\.js|favicon\.svg)$/.test(path)) file = join(root, 'public', path.slice(1));
+      if (['/', '/index.html', '/pedido', '/order'].includes(path)) file = join(root, 'public', 'index.html');
+      else if (['/admin', '/dueno', '/owner', '/admin/', '/dueno/', '/owner/'].includes(path)) file = join(root, 'public', 'admin.html');
+      else if (/^\/(style\.css|shop\.js|admin\.js|shared\.js|i18n\.js|favicon\.svg)$/.test(path)) file = join(root, 'public', path.slice(1));
       else if (/^\/assets\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|mp4)$/.test(path)) file = join(root, 'public', path.slice(1));
       else if (/^\/media\/[a-f0-9-]+\.(jpg|png|webp)$/.test(path)) file = join(dataDir, path.slice(1));
       if (!file || !existsSync(file)) fail('No encontramos esa página.', 404);
